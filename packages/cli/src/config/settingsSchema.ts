@@ -209,6 +209,15 @@ const SETTINGS_SCHEMA = {
           { value: 'plan', label: 'Plan' },
         ],
       },
+      disableSystemPrompt: {
+        type: 'boolean',
+        label: 'Disable System Prompt',
+        category: 'General',
+        requiresRestart: false,
+        default: false,
+        description: 'Disable the system prompt and directory context. Useful for fast, one-shot questions.',
+        showInDialog: false,
+      },
       devtools: {
         type: 'boolean',
         label: 'DevTools',

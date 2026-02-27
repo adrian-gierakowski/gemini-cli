@@ -319,8 +319,9 @@ export class GeminiClient {
       return;
     }
 
-    const systemMemory = this.config.getUserMemory();
-    const systemInstruction = getCoreSystemPrompt(this.config, systemMemory);
+    const systemInstruction = this.config.getDisableSystemPrompt()
+      ? ''
+      : getCoreSystemPrompt(this.config, this.config.getUserMemory());
     this.getChat().setSystemInstruction(systemInstruction);
   }
 
@@ -339,8 +340,9 @@ export class GeminiClient {
     const history = await getInitialChatHistory(this.config, extraHistory);
 
     try {
-      const systemMemory = this.config.getUserMemory();
-      const systemInstruction = getCoreSystemPrompt(this.config, systemMemory);
+      const systemInstruction = this.config.getDisableSystemPrompt()
+        ? ''
+        : getCoreSystemPrompt(this.config, this.config.getUserMemory());
       return new GeminiChat(
         this.config,
         systemInstruction,

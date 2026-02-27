@@ -90,6 +90,7 @@ export interface CliArgs {
   includeDirectories: string[] | undefined;
   screenReader: boolean | undefined;
   useWriteTodos: boolean | undefined;
+  disableSystemPrompt: boolean | undefined;
   outputFormat: string | undefined;
   fakeResponses: string | undefined;
   recordResponses: string | undefined;
@@ -262,6 +263,11 @@ export async function parseArguments(
         .option('screen-reader', {
           type: 'boolean',
           description: 'Enable screen reader mode for accessibility.',
+        })
+        .option('disable-system-prompt', {
+          alias: 'd',
+          type: 'boolean',
+          description: 'Disable the system prompt and directory context. Useful for fast, one-shot questions.',
         })
         .option('output-format', {
           alias: 'o',
@@ -853,6 +859,7 @@ export async function loadCliConfig(
     truncateToolOutputThreshold: settings.tools?.truncateToolOutputThreshold,
     eventEmitter: coreEvents,
     useWriteTodos: argv.useWriteTodos ?? settings.useWriteTodos,
+    disableSystemPrompt: argv.disableSystemPrompt ?? (settings.general as any)?.disableSystemPrompt ?? false,
     output: {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
       format: (argv.outputFormat ?? settings.output?.format) as OutputFormat,
