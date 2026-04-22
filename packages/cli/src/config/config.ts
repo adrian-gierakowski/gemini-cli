@@ -11,6 +11,7 @@ import * as path from 'node:path';
 import { execa } from 'execa';
 import { mcpCommand } from '../commands/mcp.js';
 import { extensionsCommand } from '../commands/extensions.js';
+import { authCommand } from '../commands/auth.js';
 import { skillsCommand } from '../commands/skills.js';
 import { hooksCommand } from '../commands/hooks.js';
 import {
@@ -179,6 +180,7 @@ export async function parseArguments(
       const commandModules = [
         mcpCommand,
         extensionsCommand,
+        authCommand,
         skillsCommand,
         hooksCommand,
       ];
@@ -258,6 +260,7 @@ export async function parseArguments(
 
   yargsInstance.command(mcpCommand);
   yargsInstance.command(extensionsCommand);
+  yargsInstance.command(authCommand);
   yargsInstance.command(skillsCommand);
   yargsInstance.command(hooksCommand);
 
